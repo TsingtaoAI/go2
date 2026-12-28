@@ -42,7 +42,10 @@ def check():
             data = process.stdout.read(int(size))
             if process.stdout.read(1) != b'\n':
                 raise ValueError('Invalid Git object stream')
-            if b'\0' in data:
+            # PDF manuals are intentional repository assets. Keep rejecting
+            # other binary blobs so generated data and runtime artifacts do
+            # not enter the source repository.
+            if b'\0' in data and path.suffix.lower() != '.pdf':
                 problems.append((name,'binary'))
             for reason, expression in PATTERNS.items():
                 if re.search(expression,data):
