@@ -29,7 +29,8 @@ def check():
     try:
         for name in names:
             path = PurePosixPath(name)
-            if (path.name in DENY_NAMES or path.suffix.lower() in DENY_EXTS or
+            allowed_media = path.as_posix() == 'docs/media/go2-simulation-cover.png'
+            if (path.name in DENY_NAMES or (path.suffix.lower() in DENY_EXTS and not allowed_media) or
                     DENY_DIRS.intersection(path.parts) or path.name.startswith('.env.')):
                 problems.append((name,'private file or generated data'))
             if '\n' in name or '\r' in name:
@@ -45,7 +46,7 @@ def check():
             # PDF manuals are intentional repository assets. Keep rejecting
             # other binary blobs so generated data and runtime artifacts do
             # not enter the source repository.
-            if b'\0' in data and path.suffix.lower() != '.pdf':
+            if b'\0' in data and path.suffix.lower() not in {'.pdf'} and not allowed_media:
                 problems.append((name,'binary'))
             for reason, expression in PATTERNS.items():
                 if re.search(expression,data):

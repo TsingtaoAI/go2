@@ -2,6 +2,16 @@
 
 **Go2 Studio** lets an operator map an indoor space, plan a patrol, inspect a waypoint or guide a visitor through a sequence of stops. In a separate mode, the robot follows a person selected in the camera view. The operator works from an Ubuntu computer. The Jetson Orin Nano 8GB aboard the Go2 runs perception and motion control.
 
+## Go2 机器狗技能仿真平台
+
+**TsingtaoAI Go2** 是一款运行于浏览器的具身智能仿真交互平台，面向机器人算法研发与技能验证场景。平台支持四足机器人导航建图、运动遥控、步态切换和参数调节，并提供仿真与真机动作对照，帮助研发人员直观观察机器人运动状态与算法执行效果。可视化交互降低了仿真调试的操作门槛，让机器人技能演示与验证过程更加直观。
+
+![TsingtaoAI Go2 机器狗技能可视化演示平台](docs/media/go2-simulation-cover.png)
+
+- [观看 Go2 机器狗技能仿真演示视频](https://github.com/TsingtaoAI/go2/releases/download/go2-studio-media-v1/go2-studio-demo.mp4)
+- [阅读 Go2 机器狗技能仿真简介](docs/media/go2-simulation-overview.pdf)
+- [访问 Go2 仿真平台](https://go2.tsingtaoai.com)
+
 **Release candidate v1.0.0-rc.1** · Compact edition · 18 capabilities · English documentation · Chinese operator interface
 
 [Illustrated guide](START_HERE.html) · [Five-page PDF](Go2-Studio-Field-Guide.pdf) · [Installation](docs/INSTALLATION.md) · [Source map](docs/SOURCE_MAP.md) · [Field checks](docs/FIELD_CHECKS.md) · [中文说明](README.zh-CN.md)

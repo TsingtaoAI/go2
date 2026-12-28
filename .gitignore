@@ -36,6 +36,8 @@
 *.jpg
 *.jpeg
 *.png
+!docs/media/
+!docs/media/go2-simulation-cover.png
 *.pgm
 *.pcd
 *.bag
